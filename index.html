@@ -28,7 +28,7 @@ html[data-mode="charmoute"]{--bg:#080c12;--fg:#e5e9f0;--muted:#8d9ba9;--line:rgb
 .parallax-shard{width:74px;height:74px;background:linear-gradient(135deg,rgba(255,255,255,.34),rgba(255,255,255,.015) 45%,rgba(223,150,91,.15));border:1px solid rgba(255,255,255,.22);clip-path:polygon(50% 0,100% 38%,72% 100%,12% 78%,0 28%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.25));}
 .parallax-shard.one{left:22%;top:34%;transform:translate3d(var(--dx,0px),var(--dy,0px),130px) rotate(24deg) scale(.72)}
 .parallax-shard.two{left:76%;top:64%;width:42px;height:42px;transform:translate3d(var(--dx,0px),var(--dy,0px),-30px) rotate(58deg) scale(.9);opacity:.65}
-.parallax-specks{inset:0;width:100%;height:100%;background-image:radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.8px),radial-gradient(circle,rgba(255,210,165,.55) 0 1px,transparent 1.8px);background-size:83px 71px,127px 109px;background-position:12px 9px,44px 31px;opacity:.24;transform:translate3d(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px)),-140px);}
+.parallax-specks{inset:0;width:100%;height:100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='82' viewBox='0 0 92 82'%3E%3Cpath d='M15 3 L17.5 12 L26 15 L17.5 17.5 L15 27 L12.5 17.5 L4 15 L12.5 12 Z M67 39 L69 46 L76 48 L69 50 L67 57 L65 50 L58 48 L65 46 Z' fill='%23fff' opacity='.82'/%3E%3Cpath d='M43 8 L44.5 13 L49 14.5 L44.5 16 L43 21 L41.5 16 L37 14.5 L41.5 13 Z' fill='%23e8bd8d' opacity='.8'/%3E%3C/svg%3E");background-size:92px 82px;opacity:.34;transform:translate3d(calc(-50% + var(--dx,0px)),calc(-50% + var(--dy,0px)),-140px);}
 .intro:before{content:"";position:absolute;z-index:1;left:50%;top:-10px;transform:translateX(-50%);width:min(92%,620px);height:240px;pointer-events:none;background:radial-gradient(ellipse,rgba(12,12,12,.08),transparent 68%)}
 html[data-mode="charles"] #identity-scene{filter:sepia(.12) saturate(1.2)}
 html[data-mode="charmoute"] #identity-scene{filter:hue-rotate(45deg) saturate(1.45)}
@@ -37,6 +37,28 @@ html[data-mode="charmoute"] .parallax-ring{border-color:rgba(132,205,255,.42);bo
 html[data-mode="charmoute"] .parallax-shard{background:linear-gradient(135deg,rgba(210,240,255,.4),rgba(255,255,255,.015) 45%,rgba(88,105,255,.22));border-color:rgba(154,210,255,.26)}
 @media(max-width:600px){#identity-scene{top:-48px;width:120vw;height:290px;opacity:.7}.parallax-orb{width:170px;height:170px}.parallax-ring{width:270px;height:135px}.parallax-ring.ring-two{width:330px;height:175px}.intro{min-height:275px}}
 @media(prefers-reduced-motion:reduce){#identity-scene{opacity:.55}.parallax-layer{will-change:auto}}
+
+
+/* Full-page parallax atmosphere and star field */
+body{position:relative;isolation:isolate}
+#page-parallax{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;perspective:1100px;opacity:1}
+#page-parallax .page-layer{position:absolute;inset:-12%;will-change:transform;transition:opacity .8s ease}
+#page-parallax .page-stars{inset:-20%;opacity:.34;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='160' viewBox='0 0 180 160'%3E%3Cpath d='M22 8 L24 17 L33 19 L24 21 L22 30 L20 21 L11 19 L20 17 Z M130 46 L132 53 L139 55 L132 57 L130 64 L128 57 L121 55 L128 53 Z M75 115 L77 122 L84 124 L77 126 L75 133 L73 126 L66 124 L73 122 Z' fill='%23fff' opacity='.82'/%3E%3Cpath d='M158 130 L159.5 135 L164 136.5 L159.5 138 L158 143 L156.5 138 L152 136.5 L156.5 135 Z M52 54 L53.5 59 L58 60.5 L53.5 62 L52 67 L50.5 62 L46 60.5 L50.5 59 Z' fill='%23e8bd8d' opacity='.85'/%3E%3C/svg%3E");background-size:180px 160px;transform:translate3d(var(--stars-x,0px),var(--stars-y,0px),-100px)}
+#page-parallax .page-glow{background:radial-gradient(ellipse at 18% 28%,rgba(216,153,95,.12),transparent 34%),radial-gradient(ellipse at 82% 72%,rgba(129,91,164,.09),transparent 38%);filter:blur(28px);transform:translate3d(var(--glow-x,0px),var(--glow-y,0px),-40px)}
+#page-parallax .page-orbit{inset:12% -25%;border:1px solid rgba(255,255,255,.035);border-radius:50%;transform:translate3d(var(--orbit-x,0px),var(--orbit-y,0px),0) rotate(-17deg) scale(1.05)}
+html[data-mode="charmoute"] #page-parallax .page-glow{background:radial-gradient(ellipse at 18% 28%,rgba(70,157,255,.15),transparent 34%),radial-gradient(ellipse at 82% 72%,rgba(120,76,255,.13),transparent 38%)}
+html[data-mode="charmoute"] #page-parallax .page-stars{opacity:.42}
+.wrap{position:relative;z-index:1}
+.page-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 44px}
+.page-action{min-height:94px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:transform .35s,border-color .4s,background .5s,color .3s}
+.page-action:hover{transform:translateY(-4px);border-color:var(--accent);background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025))}
+.page-action-label{font-size:14px;line-height:1.45;letter-spacing:-.02em}
+.page-action-meta{display:block;margin-top:7px;color:var(--muted);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.page-action-arrow{font-size:22px;color:var(--accent);flex:none;transition:transform .3s}
+.page-action:hover .page-action-arrow{transform:translate(3px,-3px)}
+html[data-mode="charmoute"] .page-action{background:linear-gradient(135deg,rgba(110,165,255,.08),rgba(255,255,255,.012))}
+@media(max-width:600px){.page-actions{grid-template-columns:1fr;gap:9px;margin-bottom:34px}.page-action{min-height:76px;padding:17px}}
+@media(prefers-reduced-motion:reduce){#page-parallax .page-layer{will-change:auto}}
 
 /* Cinematic identity transition */
 .mode-wash{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;transform:scale(.78);filter:blur(34px);mix-blend-mode:screen;transition:opacity .42s ease,transform 1.15s cubic-bezier(.16,1,.3,1);}
@@ -80,6 +102,7 @@ html.mode-changing .photo{transform:scale(1.035)!important;}
 </style>
 </head>
 <body>
+<div id="page-parallax" aria-hidden="true"><div class="page-layer page-glow"></div><div class="page-layer page-orbit"></div><div class="page-layer page-stars"></div></div>
 <div class="mode-wash charles" id="mode-wash"></div>
 <div class="wrap">
 <header><span class="topmark">Independent creative</span><span>Music / Film / 2026</span></header>
@@ -89,13 +112,39 @@ html.mode-changing .photo{transform:scale(1.035)!important;}
 <div class="intro"><div id="identity-scene" aria-hidden="true"></div><div class="eyebrow" id="eyebrow">Musician · Filmmaker · Producer</div><h1 id="artist-name">Charles Lonett</h1><div class="subtitle" id="subtitle">Songs, moving images &amp; fragments of life.</div><p class="manifesto" id="manifesto">“Music is the sound. Film is the image. Both tell the same story.”</p>
 <div class="switcher" aria-label="Switch artist identity"><button class="active" data-mode="charles">CHARLES LONETT</button><button data-mode="charmoute">CHARMOUTÉ</button></div><div class="switch-note" id="switch-note">A songwriter's world</div></div>
 </section>
+<nav class="page-actions reveal" aria-label="More about my work">
+<a class="page-action" href="portfolio.html"><span><span class="page-action-label">Look what I can suggest as an editor</span><span class="page-action-meta">Video editing · Selected works</span></span><span class="page-action-arrow" aria-hidden="true">↗</span></a>
+<a class="page-action" href="contact.html"><span><span class="page-action-label">Contacts</span><span class="page-action-meta">Projects · Collaboration · Ideas</span></span><span class="page-action-arrow" aria-hidden="true">↗</span></a>
+</nav>
 <section class="section reveal" id="music"><div class="section-head"><span class="section-title" id="music-title">01 — Music</span><span class="section-index">LISTEN / PURCHASE</span></div><div class="link-list"><a class="link-row" href="#" target="_blank"><span><span class="link-name" id="listen-name">Listen to my music</span><span class="link-desc" id="listen-desc">Releases &amp; original songs</span></span><span class="arrow">↗</span></a><a class="link-row" href="#" target="_blank"><span><span class="link-name" id="beat-name">Buy my beats</span><span class="link-desc">Instrumentals / Licensing</span></span><span class="arrow">↗</span></a></div></section>
 <section class="section reveal" id="film"><div class="section-head"><span class="section-title" id="film-title">02 — Film</span><span class="section-index">SELECTED WORKS</span></div><div class="film-grid"><a href="#" class="film-card"><span class="number">FILM / 001</span><span><span class="card-title" id="film-card-one">Moving images</span><span class="card-note" id="film-note-one">Music videos · Cinematic edits</span></span></a><a href="#" class="film-card"><span class="number">FILM / 002</span><span><span class="card-title" id="film-card-two">Selected works</span><span class="card-note" id="film-note-two">Camera · Editing · Visual stories</span></span></a></div></section>
 <section class="section reveal" id="experiments"><div class="section-head"><span class="section-title" id="exp-title">03 — Experiments</span><span class="section-index">SOUND / IMAGE</span></div><a class="link-row" href="#"><span><span class="link-name" id="exp-link">Charmouté — enter the other world</span><span class="link-desc" id="exp-desc">Experimental sound, visual studies &amp; ideas</span></span><span class="arrow">↗</span></a></section>
 <section class="section reveal" id="about"><div class="section-head"><span class="section-title">04 — About</span><span class="section-index">A SHORT NOTE</span></div><p class="about" id="about-text">An independent creative working with <em>music, moving images and sound</em>. Making songs, films, visual experiments and small fragments that feel worth keeping.</p></section>
-<section class="section reveal" id="social"><div class="section-head"><span class="section-title">05 — Elsewhere</span><span class="section-index">FOLLOW / CONTACT</span></div><div class="link-list"><a class="link-row" href="#"><span class="link-name">Instagram</span><span class="arrow">↗</span></a><a class="link-row" href="#"><span class="link-name">YouTube</span><span class="arrow">↗</span></a><a class="link-row" href="#"><span class="link-name">Contact</span><span class="arrow">↗</span></a></div></section>
+<section class="section reveal" id="social"><div class="section-head"><span class="section-title">05 — Elsewhere</span><span class="section-index">FOLLOW / CONTACT</span></div><div class="link-list"><a class="link-row" href="#"><span class="link-name">Instagram</span><span class="arrow">↗</span></a><a class="link-row" href="#"><span class="link-name">YouTube</span><span class="arrow">↗</span></a><a class="link-row" href="contact.html"><span class="link-name">Contact</span><span class="arrow">↗</span></a></div></section>
 </main><footer><span>© Charles Lonett / Charmouté</span><span>Made independently</span></footer></div>
 
+<script>
+(() => {
+  const scene=document.getElementById('page-parallax');
+  if(!scene || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let tx=0,ty=0,x=0,y=0,raf=0;
+  const setTarget=(px,py)=>{tx=(px/Math.max(1,window.innerWidth)-.5)*2;ty=(py/Math.max(1,window.innerHeight)-.5)*2;};
+  window.addEventListener('pointermove',e=>setTarget(e.clientX,e.clientY),{passive:true});
+  window.addEventListener('pointerleave',()=>{tx=0;ty=0;},{passive:true});
+  const render=()=>{
+    x+=(tx-x)*.035;y+=(ty-y)*.035;
+    scene.style.setProperty('--stars-x',`${(-x*18).toFixed(2)}px`);
+    scene.style.setProperty('--stars-y',`${(-y*14).toFixed(2)}px`);
+    scene.style.setProperty('--glow-x',`${(x*28).toFixed(2)}px`);
+    scene.style.setProperty('--glow-y',`${(y*22).toFixed(2)}px`);
+    scene.style.setProperty('--orbit-x',`${(x*10).toFixed(2)}px`);
+    scene.style.setProperty('--orbit-y',`${(y*8).toFixed(2)}px`);
+    raf=requestAnimationFrame(render);
+  };
+  render();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(raf);else render();});
+})();
+</script>
 <script>
 (() => {
   const host = document.getElementById('identity-scene');
